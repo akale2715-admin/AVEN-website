@@ -8,6 +8,7 @@ create table if not exists public.fm_contacts (
  notes text,
  created_at timestamptz not null default now()
 );
+create unique index if not exists fm_contacts_name_unique_idx on public.fm_contacts (lower(name));
 create table if not exists public.fm_entries (
  id uuid primary key default gen_random_uuid(),
  label text not null,
@@ -49,3 +50,15 @@ from (values
 ) as v(name,amount,ref)
 join public.fm_contacts c on c.name=v.name
 where not exists (select 1 from public.fm_entries e where e.reference='AVEN-OPENING-2026-12-'||v.ref);
+
+-- Enable realtime updates for the shared founders' workspace.
+do $$ begin
+  alter publication supabase_realtime add table public.fm_entries;
+exception when duplicate_object then null;
+when undefined_object then null;
+end $$;
+do $$ begin
+  alter publication supabase_realtime add table public.fm_contacts;
+exception when duplicate_object then null;
+when undefined_object then null;
+end $$;
