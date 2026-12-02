@@ -4,6 +4,7 @@ create table if not exists public.repayments (
  id uuid primary key default gen_random_uuid(),
  name text not null,
  amount integer not null check (amount > 0),
+ constraint repayments_name_unique unique(name),
  is_paid boolean not null default false,
  utr text,
  paid_at timestamptz,
