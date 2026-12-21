@@ -20,12 +20,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "AVEN",
-    "url": "https://avenbase.in/",
-    "description": "Custom apparel and branded merchandise for events, campuses, teams and businesses.",
-    "sameAs": [
-      "https://www.instagram.com/aven.base7/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://avenbase.in/#organization",
+        "name": "AVEN",
+        "url": "https://avenbase.in/",
+        "description": "Custom apparel and branded merchandise for events, campuses, teams and businesses.",
+        "sameAs": [
+          "https://www.instagram.com/aven.base7/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://avenbase.in/#website",
+        "url": "https://avenbase.in/",
+        "name": "AVEN",
+        "publisher": {
+          "@id": "https://avenbase.in/#organization"
+        },
+        "inLanguage": "en-IN"
+      }
     ]
   }
   </script>
