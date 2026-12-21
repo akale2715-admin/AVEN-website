@@ -78,3 +78,6 @@
 .service-directory-grid b{font-weight:400;justify-self:end;transition:transform .2s}
 .service-directory-grid a:hover b{transform:translate(3px,-3px)}
 @media(max-width:640px){.service-directory{padding-top:85px;padding-bottom:90px}.service-directory-grid{grid-template-columns:1fr}.service-directory-grid a:nth-child(odd),.service-directory-grid a:nth-child(even){margin:0}.service-directory-grid h3{font-size:14px}}
+
+.service-global-note{margin:0;padding:22px 10.5%;background:#1b1b19;color:#d6d4cb;font-size:11px;line-height:1.8;letter-spacing:.01em}
+@media(max-width:700px){.service-global-note{padding:20px 21px;font-size:10px}}
